@@ -2,7 +2,8 @@ import { Request, Response } from "express";
 import {getAllTask, getTaskById, createTask, updateTask, deleteTask } from '../services/taskService'
 
 export const getAllTaskController = async(req:Request, res: Response)=>{
-    const tasks = await getAllTask()
+    const user  = req.user as {id: string}
+    const tasks = await getAllTask(user.id)
     res.status(200).json(tasks)
 }
 

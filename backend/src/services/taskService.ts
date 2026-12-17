@@ -10,8 +10,10 @@ const adapter = new PrismaPg({
 const prisma = new PrismaClient({ adapter })
 
 
-export async function getAllTask() {
-    return prisma.task.findMany();
+export async function getAllTask(userId: string) {
+    return prisma.task.findMany({
+        where: {userId},
+    });
 }
 
 export async function getTaskById(id: string) {
