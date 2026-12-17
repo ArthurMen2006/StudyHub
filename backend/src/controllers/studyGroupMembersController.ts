@@ -9,7 +9,15 @@ export const getAllStudyGroupMembersController = async(req: Request, res: Respon
 
 export const getStudyGroupMembersByIdController = async(req:Request, res:Response) =>{
     const {id} = req.params
+    const user = req.user as {id:string}
+
     const studyGroupMembers = await getStudyGroupMembersById(id as string)
+    if(!studyGroupMembers){
+        return res.status(404).json({error:"participaçao nao encontrada"})
+    }
+    if(studyGroupMembers.userId !== user.id){
+        return res.status(403).json({error:"sem permissao"})
+    }
     res.status(200).json(studyGroupMembers)
 }
 
