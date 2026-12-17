@@ -1,9 +1,9 @@
 import { Response, Request } from "express";
 import {createStudyGroupMembers, deleteStudyGroupMembers, getAllStudyGroupMembers, getStudyGroupMembersById } from "../services/studyGroupMembersService"
-import { error } from "node:console";
 
 export const getAllStudyGroupMembersController = async(req: Request, res: Response) =>{
-    const studyGroupMembers = await getAllStudyGroupMembers()
+    const user = req.user as {id: string}
+    const studyGroupMembers = await getAllStudyGroupMembers(user.id)
     res.status(200).json(studyGroupMembers)
 }
 

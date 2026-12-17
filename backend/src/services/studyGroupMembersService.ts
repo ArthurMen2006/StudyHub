@@ -9,8 +9,10 @@ const adapter = new PrismaPg({
 })
 const prisma = new PrismaClient({ adapter })
 
-export async function getAllStudyGroupMembers() {
-    return prisma.studyGroupMembers.findMany()
+export async function getAllStudyGroupMembers(userId: string) {
+    return prisma.studyGroupMembers.findMany({
+        where: {userId},
+    })
 }
 
 export async function getStudyGroupMembersById(id:string) {
